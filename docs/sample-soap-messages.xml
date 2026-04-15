@@ -1,0 +1,147 @@
+<!-- ============================================================
+     ShapeTool SOAP Web Service - Sample Request & Response Messages
+     Endpoint: http://localhost:8080/ws
+     WSDL:     http://localhost:8080/ws/shapetool.wsdl
+     ============================================================ -->
+
+
+<!-- ==================== circleArea ==================== -->
+
+<!-- REQUEST -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:sh="http://shapetool.example.com/shapes">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <sh:CircleAreaRequest>
+            <sh:radius>5.0</sh:radius>
+        </sh:CircleAreaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+<!-- RESPONSE -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+        <CircleAreaResponse xmlns="http://shapetool.example.com/shapes">
+            <area>78.53981633974483</area>
+        </CircleAreaResponse>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+
+<!-- ==================== squareArea ==================== -->
+
+<!-- REQUEST -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:sh="http://shapetool.example.com/shapes">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <sh:SquareAreaRequest>
+            <sh:side>4.0</sh:side>
+        </sh:SquareAreaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+<!-- RESPONSE -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+        <SquareAreaResponse xmlns="http://shapetool.example.com/shapes">
+            <area>16.0</area>
+        </SquareAreaResponse>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+
+<!-- ==================== rectangleArea ==================== -->
+
+<!-- REQUEST -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:sh="http://shapetool.example.com/shapes">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <sh:RectangleAreaRequest>
+            <sh:length>6.0</sh:length>
+            <sh:width>3.0</sh:width>
+        </sh:RectangleAreaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+<!-- RESPONSE -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+        <RectangleAreaResponse xmlns="http://shapetool.example.com/shapes">
+            <area>18.0</area>
+        </RectangleAreaResponse>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+
+<!-- ==================== parallelogramArea ==================== -->
+
+<!-- REQUEST -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:sh="http://shapetool.example.com/shapes">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <sh:ParallelogramAreaRequest>
+            <sh:base>7.0</sh:base>
+            <sh:height>4.0</sh:height>
+        </sh:ParallelogramAreaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+<!-- RESPONSE -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+        <ParallelogramAreaResponse xmlns="http://shapetool.example.com/shapes">
+            <area>28.0</area>
+        </ParallelogramAreaResponse>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+
+<!-- ==================== triangleArea ==================== -->
+
+<!-- REQUEST -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:sh="http://shapetool.example.com/shapes">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <sh:TriangleAreaRequest>
+            <sh:base>8.0</sh:base>
+            <sh:height>5.0</sh:height>
+        </sh:TriangleAreaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+<!-- RESPONSE -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+        <TriangleAreaResponse xmlns="http://shapetool.example.com/shapes">
+            <area>20.0</area>
+        </TriangleAreaResponse>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+
+<!-- ==================== SOAP Fault (invalid input) ==================== -->
+
+<!-- REQUEST with negative value -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:sh="http://shapetool.example.com/shapes">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <sh:CircleAreaRequest>
+            <sh:radius>-3.0</sh:radius>
+        </sh:CircleAreaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+<!-- FAULT RESPONSE -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+        <soapenv:Fault>
+            <faultcode>soapenv:Client</faultcode>
+            <faultstring>Invalid input value</faultstring>
+        </soapenv:Fault>
+    </soapenv:Body>
+</soapenv:Envelope>
